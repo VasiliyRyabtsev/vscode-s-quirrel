@@ -699,7 +699,7 @@ public:
                     if (bin->lhs()) bin->lhs()->visit(this);
                     if (bin->rhs()) bin->rhs()->visit(this);
                 } else if ((TO_NOT <= op && op <= TO_CLONE) || op == TO_PAREN ||
-                           op == TO_DELETE || op == TO_STATIC_MEMO || op == TO_INLINE_CONST) {
+                           op == TO_DELETE || op == TO_INLINE_CONST) {
                     UnExpr* un = static_cast<UnExpr*>(node);
                     if (un->argument()) un->argument()->visit(this);
                 } else if (op == TO_INC) {

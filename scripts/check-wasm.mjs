@@ -11,7 +11,8 @@ const ROOT = resolve(import.meta.dirname, '..');
 const WASM_OUTPUT = join(ROOT, 'out', 'quirrel-vscode.wasm');
 const WASM_DIR = join(ROOT, 'wasm');
 const MARKER_FILE = join(ROOT, 'out', '.wasm-build-marker');
-const SOURCE_EXTENSIONS = ['.cpp', '.h', '.txt'];
+const SOURCE_EXTENSIONS = ['.cpp', '.h'];
+const SOURCE_FILES = ['CMakeLists.txt']; // not compile_flags.txt (clangd config only)
 
 function getSubmoduleCommit() {
   try {
@@ -51,7 +52,7 @@ if (!existsSync(WASM_OUTPUT)) {
 const outputMtime = statSync(WASM_OUTPUT).mtimeMs;
 
 for (const file of readdirSync(WASM_DIR)) {
-  if (SOURCE_EXTENSIONS.some(ext => file.endsWith(ext))) {
+  if (SOURCE_FILES.includes(file) || SOURCE_EXTENSIONS.some(ext => file.endsWith(ext))) {
     const filePath = join(WASM_DIR, file);
     const mtime = statSync(filePath).mtimeMs;
     if (mtime > outputMtime) {
